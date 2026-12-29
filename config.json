@@ -1,0 +1,15 @@
+{
+  "name": "Quiet Trend Perps",
+  "kind": "momentum",
+  "assetClass": "crypto",
+  "symbols": [
+    "BTC-PERP.HYPERLIQUID",
+    "ETH-PERP.HYPERLIQUID",
+    "SOL-PERP.HYPERLIQUID"
+  ],
+  "fracPerSymbol": 0.02,
+  "minTradeFrac": 0.002,
+  "maxDrawdown": 0.015,
+  "threshold": 0.0015,
+  "allowShort": true
+}
