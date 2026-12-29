@@ -197,7 +197,9 @@ async function cycle() {
   state.peakEquity = Math.max(state.peakEquity || 0, equity);
   const drawdown = 1 - equity / state.peakEquity;
   console.log(`[${new Date().toISOString()}] equity=${equity.toFixed(2)} dd=${(drawdown * 100).toFixed(3)}% positions=${positions.size}`);
-  const flatten = drawdown > CFG.maxDrawdown;
+  // Capital-preservation floor as well as the drawdown rule: below 95% of the
+  // starting paper equity the race is already lost on variance, so stop adding risk.
+  const flatten = drawdown > CFG.maxDrawdown || equity < 95000;
 
   let targets = []; // {symbol, price, targetNotional (signed USD), unitValue}
   if (CFG.kind === 'momentum') {
